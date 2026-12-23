@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Best Restaurants in Nakuru | Restaurant Survey</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================================= -->
+    <!-- AUTHENTICATION SCREEN -->
+    <!-- ================================= -->
+
+    <section id="auth-screen" class="auth-screen">
+
+        <div class="auth-header">
+
+            <div class="auth-logo">
+                <i class="fas fa-utensils"></i>
+            </div>
+
+            <h1>NAKURU RESTAURANT SURVEY</h1>
+
+            <p>
+                Welcome! Join our community and share your
+                restaurant experiences.
+            </p>
+
+        </div>
+
+
+        <div class="auth-container">
+
+            <!-- REGISTRATION BOX -->
+
+            <div class="auth-card register-card">
+
+                <div class="auth-card-heading">
+                    <i class="fas fa-user-plus"></i>
+
+                    <h2>Create Account</h2>
+
+                    <p>New here? Register to get started.</p>
+                </div>
+
+
+                <form id="register-form">
+
+                    <label for="register-username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="register-username"
+                        name="username"
+                        placeholder="Enter your username"
+                        pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+([ '-][A-Za-zÀ-ÖØ-öø-ÿ]+)*"
+                        title="Use letters only. Spaces, apostrophes and hyphens are allowed."
+                        required
+                    >
+
+
+                    <label for="register-email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="register-email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+
+                    <label for="register-password">
+                        Create Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="register-password"
+                            name="password"
+                            placeholder="Create a password"
+                            minlength="6"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="register-password"
+                            aria-label="Show or hide password"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="password-strength">
+                        Password strength:
+                        <span id="register-strength-text">
+                            Not entered
+                        </span>
+                    </div>
+
+
+                    <label for="confirm-register-password">
+                        Confirm Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="confirm-register-password"
+                            name="confirm-password"
+                            placeholder="Re-enter your password"
+                            minlength="6"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirm-register-password"
+                            aria-label="Show or hide password"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        id="register-button"
+                        class="submit-button register-button"
+                    >
+                        <i class="fas fa-user-plus"></i>
+                        Register
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- SIGN IN BOX -->
+
+            <div class="auth-card login-card">
+
+                <div class="auth-card-heading">
+                    <i class="fas fa-sign-in-alt"></i>
+
+                    <h2>Welcome Back</h2>
+
+                    <p>Already have an account? Sign in here.</p>
+                </div>
+
+
+                <form id="login-form">
+
+                    <label for="login-email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+
+                    <label for="login-password">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="login-password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="login-password"
+                            aria-label="Show or hide password"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+
+                    </div>
+
+
+                    <p class="forgot-password">
+                        <a href="#" id="forgot-password">
+                            Forgot Password?
+                        </a>
+                    </p>
+
+
+                    <button
+                        type="submit"
+                        id="login-button"
+                        class="submit-button login-button"
+                    >
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <p id="auth-message" class="auth-message" role="status"
+            aria-live="polite"></p>
+
+
+        <footer class="auth-footer">
+            <p>
+                Restaurant Survey Project |
+                Nakuru, Kenya
+            </p>
+        </footer>
+
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- PROTECTED WEBSITE -->
+    <!-- Hidden until Supabase authenticates -->
+    <!-- ================================= -->
+
+    <div id="protected-content" hidden>
+
+        <div class="page-wrapper">
+
+
+            <!-- SEARCH BAR -->
+
+            <header class="top-bar">
+
+                <div class="search-box">
+
+                    <input
+                        type="search"
+                        placeholder="Search restaurants..."
+                    >
+
+                    <button aria-label="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="user-controls">
+
+                    <span id="welcome-user">
+                        Welcome!
+                    </span>
+
+                    <button
+                        type="button"
+                        id="signout-button"
+                        class="signout-button"
+                    >
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sign Out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="sidebar">
+
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span>Restaurant Survey</span>
+                </div>
+
+
+                <nav>
+                    <a href="#home">
+                        <i class="fas fa-home"></i>
+                        Dashboard
+                    </a>
+
+                    <a href="#about">
+                        <i class="fas fa-info-circle"></i>
+                        About
+                    </a>
+
+                    <a href="#restaurants">
+                        <i class="fas fa-utensils"></i>
+                        Restaurants
+                    </a>
+
+                    <a href="#survey">
+                        <i class="fas fa-clipboard-list"></i>
+                        Survey
+                    </a>
+
+                    <a href="#contact">
+                        <i class="fas fa-envelope"></i>
+                        Contact
+                    </a>
+                </nav>
+
+            </aside>
+
+
+
+            <!-- MAIN CONTENT -->
+
+            <main class="main-content">
+
+
+                <!-- HERO -->
+
+                <section class="hero" id="home">
+
+                    <p class="welcome">
+                        WELCOME TO OUR RESTAURANT SURVEY
+                    </p>
+
+                    <h1>
+                        Discover the Best Restaurants in Nakuru
+                    </h1>
+
+                    <p>
+                        Explore some of Nakuru's favourite restaurants
+                        and share your dining experiences with us.
+                    </p>
+
+                </section>
+
+
+
+                <!-- ABOUT -->
+
+                <section class="intro" id="about">
+
+                    <h2>About This Survey</h2>
+
+                    <p>
+                        This survey is designed to collect opinions about
+                        restaurants in Nakuru, their food, services and
+                        dining environments.
+                    </p>
+
+                </section>
+
+
+
+                <!-- RESTAURANTS -->
+
+                <section id="restaurants">
+
+                    <h2 class="section-title">
+                        Featured Restaurants
+                    </h2>
+
+
+                    <div class="restaurant-grid">
+
+
+                        <article class="restaurant-card">
+                            <img src="images/merica.jpg"
+                                alt="Merica Restaurant">
+
+                            <div class="card-content">
+                                <h3>Merica Hotel</h3>
+                                <p>Known for chicken wings, pizza and a welcoming environment.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/baristo.jpg"
+                                alt="Baristo Restaurant">
+
+                            <div class="card-content">
+                                <h3>Baristo Hotel</h3>
+                                <p>Popular for pizza and biriani.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/java.jpg"
+                                alt="Java Restaurant">
+
+                            <div class="card-content">
+                                <h3>Java</h3>
+                                <p>Known for coffee and a variety of fast foods.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/ipiz.jpg"
+                                alt="Ipiz Restaurant">
+
+                            <div class="card-content">
+                                <h3>Ipiz Hotel</h3>
+                                <p>Known for its African pilau.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/jamia.jpg"
+                                alt="Jamia Restaurant">
+
+                            <div class="card-content">
+                                <h3>Jamia Hotel</h3>
+                                <p>Offers pizza, chicken and other meals.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/taidys.jpg"
+                                alt="Taidys Restaurant">
+
+                            <div class="card-content">
+                                <h3>Taidys Hotel</h3>
+                                <p>Known for its barbecue.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/bava.jpg"
+                                alt="Bava Restaurant">
+
+                            <div class="card-content">
+                                <h3>Bava Restaurant</h3>
+                                <p>Offers African and continental meals, breakfast and desserts.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/rift-fries.jpg"
+                                alt="Rift Fries Restaurant">
+
+                            <div class="card-content">
+                                <h3>Rift Fries Restaurant</h3>
+                                <p>Popular for fries, kebabs, burgers and pizza.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/majid.jpg"
+                                alt="Majid Restaurant">
+
+                            <div class="card-content">
+                                <h3>Majid Restaurant</h3>
+                                <p>Serves casual Kenyan and African meals.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/jimmys.jpg"
+                                alt="Jimmy's Choma Bite">
+
+                            <div class="card-content">
+                                <h3>Jimmy's Choma Bite</h3>
+                                <p>Known for nyama choma, ugali and kachumbari.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/origin-coffee.jpg"
+                                alt="Origin Coffee Nakuru">
+
+                            <div class="card-content">
+                                <h3>Origin Coffee Nakuru</h3>
+                                <p>Offers coffee, pizza, barbecue and full meals.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/lennz.jpg"
+                                alt="Lennz Pizza Joint">
+
+                            <div class="card-content">
+                                <h3>Lennz Pizza Joint</h3>
+                                <p>Serves pizza, burgers, wings and milkshakes.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/gilanis.jpg"
+                                alt="Gilani's Restaurant">
+
+                            <div class="card-content">
+                                <h3>Gilani's Restaurant</h3>
+                                <p>Offers biryani, curries and grilled chicken.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/fika-feast.jpg"
+                                alt="Fika and Feast">
+
+                            <div class="card-content">
+                                <h3>Fika & Feast by Ashaki</h3>
+                                <p>Offers barbecue, ribs, coffee and African-inspired meals.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/kfc.jpg"
+                                alt="KFC Nakuru">
+
+                            <div class="card-content">
+                                <h3>KFC Nakuru – Westside Mall</h3>
+                                <p>Known for fried chicken, wings and burgers.</p>
+                            </div>
+                        </article>
+
+
+                        <article class="restaurant-card">
+                            <img src="images/eagle-palace.jpg"
+                                alt="Eagle Palace Hotel">
+
+                            <div class="card-content">
+                                <h3>Eagle Palace Hotel</h3>
+                                <p>Offers hotel dining and breakfast options.</p>
+                            </div>
+                        </article>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- RESTAURANT SURVEY -->
+
+                <section class="survey-section" id="survey">
+
+                    <h2>Share Your Experience</h2>
+
+                    <p>
+                        Your feedback will help us learn more about
+                        these restaurants.
+                    </p>
+
+
+                    <form id="survey-form">
+
+
+                        <!-- GENDER -->
+
+                        <label>Gender</label>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                    name="gender"
+                                    value="Male"
+                                    required>
+                                Male
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                    name="gender"
+                                    value="Female">
+                                Female
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                    name="gender"
+                                    value="Other">
+                                Other
+                            </label>
+
+                        </div>
+
+
+
+                        <!-- AGE GROUP -->
+
+                        <label>Age Group</label>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="radio"
+                                    name="age"
+                                    value="1-29"
+                                    required>
+                                1–29
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                    name="age"
+                                    value="30-49">
+                                30–49
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                    name="age"
+                                    value="50-99">
+                                50–99
+                            </label>
+
+                        </div>
+
+
+
+                        <!-- RESTAURANT CHOICES -->
+
+                        <label>
+                            Which restaurants make the best food?
+                        </label>
+
+                        <div class="options">
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Baristo">
+                                Baristo
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Ipiz">
+                                Ipiz
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Jamia">
+                                Jamia
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Java">
+                                Java
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Merica">
+                                Merica
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Taidys">
+                                Taidys
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Bava Restaurant">
+                                Bava Restaurant
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Rift Fries Restaurant">
+                                Rift Fries Restaurant
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Majid Restaurant">
+                                Majid Restaurant
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Jimmy's Choma Bite">
+                                Jimmy's Choma Bite
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Origin Coffee Nakuru">
+                                Origin Coffee Nakuru
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Lennz Pizza Joint">
+                                Lennz Pizza Joint
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Gilani's Restaurant">
+                                Gilani's Restaurant
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Fika & Feast by Ashaki">
+                                Fika & Feast by Ashaki
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="KFC Nakuru">
+                                KFC Nakuru
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                    name="restaurants"
+                                    value="Eagle Palace Hotel">
+                                Eagle Palace Hotel
+                            </label>
+
+                        </div>
+
+
+
+                        <!-- COMMENTS -->
+
+                        <label for="comments">
+                            Additional Comments
+                        </label>
+
+                        <textarea
+                            id="comments"
+                            name="comments"
+                            rows="6"
+                            placeholder="Share your thoughts about the restaurants..."
+                        ></textarea>
+
+
+
+                        <!-- VOTE BUTTON -->
+
+                        <button
+                            type="submit"
+                            id="vote-button"
+                            class="submit-button"
+                        >
+                            <i class="fas fa-paper-plane"></i>
+                            Submit My Vote
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+
+                <!-- FOOTER -->
+
+                <footer id="contact">
+
+                    <div class="typing-text">
+
+                        <span>Call us on 0704953743</span>
+
+                        <span>
+                            Email: joyce57wairimu@gmail.com
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Restaurant Survey Project |
+                        Nakuru, Kenya
+                    </p>
+
+                </footer>
+
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- JAVASCRIPT FILES -->
+    <!-- ================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Survey Results</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <main class="main-content">
+
+            <section class="hero">
+                <h1>Restaurant Survey Results</h1>
+                <p>Discover what people think about Nakuru restaurants.</p>
+            </section>
+
+            <section class="survey-section">
+
+                <h2>Survey Dashboard</h2>
+<div class="chart-section">
+    <h2>Restaurant Popularity Chart</h2>
+    <p>See which restaurants are winning the hearts of Nakuru!</p>
+
+    <canvas id="restaurantChart"></canvas>
+</div>
+                <div id="survey-results">
+                    <p>Loading survey responses...</p>
+                </div>
+
+                <button onclick="window.location.href='index.html'">
+                    Back to Home
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="results.js"></script>
+
+</body>
+</html>
