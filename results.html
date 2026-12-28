@@ -25,14 +25,16 @@
             <section class="survey-section">
 
                 <h2>Survey Dashboard</h2>
-<div class="chart-section">
-    <h2>Restaurant Popularity Chart</h2>
-    <p>See which restaurants are winning the hearts of Nakuru!</p>
 
-    <canvas id="restaurantChart"></canvas>
-</div>
+                <div class="chart-section">
+                    <h2>Restaurant Popularity Chart</h2>
+                    <p>See which restaurants are winning the hearts of Nakuru!</p>
+
+                    <canvas id="restaurantChart"></canvas>
+                </div>
+
                 <div id="survey-results">
-                    <p>Loading survey responses...</p>
+                    <p>Loading survey results...</p>
                 </div>
 
                 <button onclick="window.location.href='index.html'">
@@ -45,8 +47,10 @@
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="results.js"></script>
+    <script src="supabase.js"></script>
+    <script src="results.js"></script>
 
 </body>
 </html>
